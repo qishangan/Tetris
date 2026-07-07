@@ -14,6 +14,15 @@ npx serve .
 python -m http.server 8000
 ```
 
+## 本地验证
+
+PowerShell：
+
+```
+Get-ChildItem src -Filter *.js | ForEach-Object { node --check $_.FullName }
+node tests/game-logic.test.js
+```
+
 ## 操作说明
 
 | 按键 | 功能 |
@@ -39,6 +48,8 @@ tetris/
 │   ├── renderer.js     # 画面渲染
 │   ├── input.js        # 键盘输入
 │   └── main.js         # 入口文件
+├── tests/
+│   └── game-logic.test.js
 ├── .gitignore
 ├── README.md
 └── LICENSE
