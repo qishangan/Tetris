@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tetris 俄罗斯方块</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-panel" aria-label="俄罗斯方块游戏">
+      <div class="title-row">
+        <div>
+          <p class="eyebrow">Canvas Arcade</p>
+          <h1>Tetris</h1>
+        </div>
+        <div class="status-pill" id="status">待开始</div>
+      </div>
+
+      <div class="play-layout">
+        <div class="board-wrap">
+          <canvas id="board" width="300" height="600" aria-label="游戏棋盘"></canvas>
+        </div>
+
+        <aside class="side-panel" aria-label="游戏信息">
+          <div class="preview-block">
+            <span class="label">下一个</span>
+            <canvas id="next" width="120" height="120" aria-label="下一个方块"></canvas>
+          </div>
+
+          <dl class="stats-grid">
+            <div>
+              <dt>分数</dt>
+              <dd id="score">0</dd>
+            </div>
+            <div>
+              <dt>消行</dt>
+              <dd id="lines">0</dd>
+            </div>
+            <div>
+              <dt>等级</dt>
+              <dd id="level">1</dd>
+            </div>
+          </dl>
+
+          <div class="controls" id="controls">
+            <button type="button" data-action="start" id="start-button">开始</button>
+            <button type="button" data-action="pause" id="pause-button">暂停</button>
+            <button type="button" data-action="reset">重开</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="src/constants.js"></script>
+  <script src="src/board.js"></script>
+  <script src="src/tetromino.js"></script>
+  <script src="src/renderer.js"></script>
+  <script src="src/game.js"></script>
+  <script src="src/input.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
