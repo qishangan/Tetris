@@ -1,53 +1,95 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tetris 俄罗斯方块</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="app-shell">
-    <section class="game-panel" aria-label="俄罗斯方块游戏">
-      <div class="title-row">
-        <div>
-          <p class="eyebrow">Canvas Arcade</p>
-          <h1>Tetris</h1>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <section class="game-cabinet" aria-label="俄罗斯方块游戏">
+      <header class="cabinet-header">
+        <div class="brand">
+          <p class="eyebrow">PIXEL ARCADE</p>
+          <h1>TETRIS</h1>
+          <p class="subtitle">俄罗斯方块</p>
         </div>
-        <div class="status-pill" id="status">待开始</div>
-      </div>
+        <div class="status-cluster">
+          <span class="status-led" id="status-led" data-state="ready" aria-hidden="true"></span>
+          <div class="status-pill" id="status">READY</div>
+        </div>
+      </header>
 
       <div class="play-layout">
-        <div class="board-wrap">
-          <canvas id="board" width="300" height="600" aria-label="游戏棋盘"></canvas>
+        <div class="board-frame">
+          <div class="board-bezel">
+            <div class="board-screen">
+              <canvas id="board" width="300" height="600" aria-label="游戏棋盘"></canvas>
+            </div>
+          </div>
+          <p class="board-caption">PLAYFIELD</p>
         </div>
 
         <aside class="side-panel" aria-label="游戏信息">
-          <div class="preview-block">
-            <span class="label">下一个</span>
-            <canvas id="next" width="120" height="120" aria-label="下一个方块"></canvas>
-          </div>
+          <section class="pixel-card preview-card">
+            <div class="card-title">
+              <span class="label">NEXT</span>
+              <span class="label-cn">下一个</span>
+            </div>
+            <div class="preview-screen">
+              <canvas id="next" width="120" height="120" aria-label="下一个方块"></canvas>
+            </div>
+          </section>
 
-          <dl class="stats-grid">
-            <div>
-              <dt>分数</dt>
-              <dd id="score">0</dd>
-            </div>
-            <div>
-              <dt>消行</dt>
-              <dd id="lines">0</dd>
-            </div>
-            <div>
-              <dt>等级</dt>
-              <dd id="level">1</dd>
-            </div>
-          </dl>
+          <section class="pixel-card stats-card">
+            <dl class="stats-grid">
+              <div class="stat">
+                <dt>SCORE</dt>
+                <dd id="score">0</dd>
+              </div>
+              <div class="stat">
+                <dt>LINES</dt>
+                <dd id="lines">0</dd>
+              </div>
+              <div class="stat">
+                <dt>LEVEL</dt>
+                <dd id="level">1</dd>
+              </div>
+            </dl>
+          </section>
 
-          <div class="controls" id="controls">
-            <button type="button" data-action="start" id="start-button">开始</button>
-            <button type="button" data-action="pause" id="pause-button">暂停</button>
-            <button type="button" data-action="reset">重开</button>
-          </div>
+          <section class="pixel-card controls-card">
+            <div class="card-title">
+              <span class="label">CONTROLS</span>
+              <span class="label-cn">操作</span>
+            </div>
+            <div class="controls" id="controls">
+              <button type="button" class="pixel-btn primary" data-action="start" id="start-button">START</button>
+              <button type="button" class="pixel-btn" data-action="pause" id="pause-button">PAUSE</button>
+              <button type="button" class="pixel-btn danger" data-action="reset">RESET</button>
+            </div>
+          </section>
+
+          <section class="pixel-card keys-card">
+            <div class="card-title">
+              <span class="label">KEYS</span>
+              <span class="label-cn">快捷键</span>
+            </div>
+            <ul class="key-list">
+              <li><kbd>←</kbd><kbd>→</kbd><span>移动</span></li>
+              <li><kbd>↑</kbd><span>旋转</span></li>
+              <li><kbd>↓</kbd><span>软降</span></li>
+              <li><kbd>SPACE</kbd><span>硬降</span></li>
+              <li><kbd>P</kbd><span>暂停</span></li>
+              <li><kbd>R</kbd><span>重开</span></li>
+            </ul>
+          </section>
         </aside>
       </div>
     </section>

@@ -1,4 +1,4 @@
-(function (global) {
+﻿(function (global) {
   "use strict";
 
   function byId(id) {
@@ -11,6 +11,7 @@
       lines: byId("lines"),
       level: byId("level"),
       status: byId("status"),
+      statusLed: byId("status-led"),
       startButton: byId("start-button"),
       pauseButton: byId("pause-button")
     });
