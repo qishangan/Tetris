@@ -1,4 +1,4 @@
-(function (global) {
+﻿(function (global) {
   "use strict";
 
   const CONFIG = Object.freeze({
@@ -12,16 +12,19 @@
     levelEveryLines: 10,
     scoreByLines: Object.freeze([0, 100, 300, 500, 800]),
     colors: Object.freeze({
-      I: "#2dd4bf",
-      J: "#60a5fa",
-      L: "#fb923c",
-      O: "#facc15",
-      S: "#22c55e",
-      T: "#a78bfa",
-      Z: "#fb7185",
-      grid: "#242427",
-      board: "#0b0b0c",
-      ghost: "rgba(255, 255, 255, 0.28)"
+      I: "#5ce1ff",
+      J: "#4d8bff",
+      L: "#ff9f43",
+      O: "#ffd166",
+      S: "#7dffb3",
+      T: "#c084fc",
+      Z: "#ff6b8a",
+      grid: "#1a2448",
+      board: "#070b16",
+      ghost: "rgba(232, 236, 255, 0.18)",
+      overlay: "rgba(7, 11, 22, 0.78)",
+      text: "#e8ecff",
+      accent: "#5ce1ff"
     }),
     shapes: Object.freeze({
       I: Object.freeze([
